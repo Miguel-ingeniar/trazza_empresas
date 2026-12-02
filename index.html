@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diseño para talleres | Trazza</title>
+<meta name="description" content="Diseño, renders 3D y planos para talleres de carpintería, cocinas y mobiliario. Usted fabrica y monta.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{--petroleo:#007E97;--petroleo-osc:#005F73;--gris:#848688;--carbon:#58595B;--noche:#2E2F31;--hueso:#F5F4F1;--blanco:#fff;--texto:#333436;--aviso:#FFF1C2;--aviso-borde:#C99700}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Nunito Sans",Segoe UI,sans-serif;color:var(--texto);background:var(--blanco);line-height:1.6;font-size:17px}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Josefin Sans","Century Gothic",sans-serif;line-height:1.15;font-weight:300}
+h1{font-size:clamp(2.2rem,5.4vw,4.1rem)}
+h2{font-size:clamp(1.8rem,3.6vw,2.7rem);margin-bottom:.6em}
+h3{font-size:1.3rem;font-weight:600;margin-bottom:.35em}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+section{padding:88px 0}
+.hueso{background:var(--hueso)}
+.oscuro{background:var(--carbon);color:var(--blanco)}
+.noche{background:var(--noche);color:var(--blanco)}
+.ceja{text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:700;color:var(--petroleo);margin-bottom:12px}
+.oscuro .ceja,.noche .ceja{color:#7FD0E0}
+.intro{max-width:640px;margin-bottom:40px}
+.btn{display:inline-block;padding:14px 26px;border-radius:40px;border:2px solid var(--petroleo);background:var(--petroleo);color:#fff;font:700 1rem "Nunito Sans",sans-serif;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--petroleo-osc);border-color:var(--petroleo-osc)}
+.btn.linea{background:transparent;border-color:currentColor;color:inherit}
+.btn.linea:hover{background:rgba(127,127,127,.18)}
+:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+
+header{position:sticky;top:0;z-index:20;background:#2F2F2F;border-bottom:1px solid rgba(255,255,255,.12)}
+header .wrap{display:flex;align-items:center;gap:26px;height:84px}
+header img{height:55px;width:auto}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{color:#fff;text-decoration:none;font-size:.95rem;font-weight:600}
+nav a:hover{color:#7FD0E0}
+header .btn{padding:9px 18px;font-size:.9rem}
+
+.portada{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;background:var(--noche) url(img/telescop-sala-biblioteca.jpg) center/cover;padding:0}
+.portada::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,26,28,.9) 0%,rgba(25,26,28,.68) 45%,rgba(25,26,28,.15) 100%)}
+.portada .wrap{position:relative;padding:90px 0 70px}
+.portada h1{max-width:16em;margin-bottom:.45em;font-size:clamp(2rem,4.4vw,3.4rem);text-wrap:balance}
+.portada p.sub{max-width:34em;font-size:1.15rem;margin-bottom:28px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.sello{margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.28);max-width:560px;font-size:.92rem;opacity:.9}
+
+.rejilla{display:grid;gap:22px}
+.r2{grid-template-columns:repeat(2,1fr)}
+.r3{grid-template-columns:repeat(3,1fr)}
+.dolor{background:#fff;border-left:4px solid var(--petroleo);padding:22px 24px;font-size:1.08rem}
+
+.tarjeta{border:1px solid #e3e3e1;border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.tarjeta button.vista{border:0;padding:0;background:#fff;cursor:zoom-in;aspect-ratio:3/2;overflow:hidden}
+.tarjeta button.vista img{width:100%;height:100%;object-fit:cover}
+.tarjeta button.vista.contener{padding:12px}
+.tarjeta button.vista.contener img{object-fit:contain}
+.tarjeta button.vista.negro{background:#000}
+.tarjeta div{padding:20px 22px 24px;border-top:1px solid #eee}
+.paso{font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--petroleo)}
+.nota{font-size:.88rem;color:var(--gris);margin-top:18px}
+.oscuro .nota,.noche .nota{color:#c9cacc}
+.mas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.dos img.foto{border-radius:14px;width:100%}
+
+.tabla{width:100%;border-collapse:collapse;margin:8px 0 26px;font-size:1rem}
+.tabla th,.tabla td{text-align:left;padding:15px 18px;border-bottom:1px solid rgba(255,255,255,.14);vertical-align:top;width:50%}
+.tabla th{font-family:"Josefin Sans",sans-serif;font-size:1.15rem;font-weight:600}
+.tabla td:last-child,.tabla th:last-child{background:rgba(0,126,151,.34)}
+.remate{font-family:"Josefin Sans",sans-serif;font-size:1.5rem}
+
+.comparador{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;user-select:none}
+.comparador img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.comparador .encima{clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+.comparador .barra{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;background:#fff;transform:translateX(-50%);pointer-events:none}
+.comparador .barra::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:var(--texto);border-radius:30px;padding:6px 14px;font-weight:700;white-space:nowrap}
+.comparador input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.comparador:focus-within{outline:3px solid #F2B705}
+
+ol.proceso{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;counter-reset:n}
+ol.proceso li{counter-increment:n;border-top:3px solid var(--petroleo);padding-top:16px;font-size:.98rem}
+ol.proceso li::before{content:"0" counter(n);display:block;font:300 2rem "Josefin Sans",sans-serif;color:var(--petroleo)}
+ol.proceso strong{display:block;font-size:1.08rem}
+.datos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+.datos>div{background:#fff;border-radius:12px;padding:20px 22px}
+
+ul.marcas{list-style:none}
+ul.marcas li{padding:14px 0 14px 34px;border-bottom:1px solid rgba(255,255,255,.18);position:relative}
+ul.marcas li::before{content:"✓";position:absolute;left:4px;color:#7FD0E0;font-weight:700}
+
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.filtros button{padding:9px 18px;border-radius:30px;border:1px solid #cfcfcd;background:#fff;font:600 .93rem "Nunito Sans",sans-serif;cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--petroleo);border-color:var(--petroleo);color:#fff}
+.texto-cat{margin-bottom:22px;color:var(--carbon)}
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.galeria button{border:0;padding:0;background:none;cursor:zoom-in;text-align:left;font:inherit;color:inherit}
+.galeria img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px}
+.galeria span{display:block;font-size:.9rem;padding-top:7px}
+
+.precio{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
+.cifra{font:300 clamp(2.6rem,6vw,4.4rem) "Josefin Sans",sans-serif;line-height:1}
+.cifra small{display:block;font-size:1rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.calc{background:#fff;color:var(--texto);border-radius:16px;padding:28px}
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+input[type=text],input[type=tel],input[type=number],select{width:100%;padding:12px 14px;border:1px solid #c9c9c7;border-radius:9px;font:inherit;background:#fff;color:var(--texto)}
+.total{font:600 1.9rem "Josefin Sans",sans-serif;color:var(--petroleo);margin:16px 0 4px}
+
+details{border-bottom:1px solid #dcdcda;padding:18px 0}
+summary{cursor:pointer;font-weight:700;font-size:1.06rem}
+details p{padding-top:10px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#fff;color:var(--texto);padding:28px;border-radius:16px}
+form .ancho{grid-column:1/-1}
+#salida{display:none;background:var(--hueso);border-radius:10px;padding:14px 16px;white-space:pre-line;font-size:.95rem}
+
+footer{background:var(--noche);color:#cfd0d2;padding:34px 0 40px;font-size:.9rem}
+
+.pend{display:inline-block;background:var(--aviso);color:#5A4300;border:1px dashed var(--aviso-borde);border-radius:6px;padding:1px 9px;font:700 .78rem/1.7 "Nunito Sans",sans-serif;vertical-align:middle}
+body.sin-pend .pend{display:none}
+.control{position:fixed;left:14px;bottom:14px;z-index:30;background:var(--aviso);border:1px solid var(--aviso-borde);color:#5A4300;border-radius:30px;padding:9px 15px;font:700 .82rem "Nunito Sans",sans-serif;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.18)}
+.flota{display:none}
+dialog{border:0;background:transparent;max-width:min(1200px,96vw);max-height:94vh;margin:auto;color:#fff;overflow:visible}
+dialog::backdrop{background:rgba(15,16,18,.92)}
+dialog img{max-width:96vw;max-height:82vh;margin:auto;border-radius:6px;background:#fff}
+dialog p{text-align:center;padding:10px 0}
+dialog form{display:block;background:none;padding:0;text-align:center}
+.aviso-flot{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);background:var(--noche);color:#fff;padding:13px 20px;border-radius:10px;z-index:40;width:max-content;max-width:calc(100% - 30px);box-shadow:0 6px 24px rgba(0,0,0,.35);display:none}
+
+@media (max-width:940px){
+  nav{display:none}
+  header .btn{margin-left:auto}
+  .r3,.galeria{grid-template-columns:repeat(2,1fr)}
+  .dos,.precio{grid-template-columns:1fr;gap:34px}
+  ol.proceso{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  section{padding:62px 0}
+  header .btn{display:none}
+  header img{height:50px}
+  .r2,.r3,.datos,form,ol.proceso{grid-template-columns:1fr}
+  .galeria{grid-template-columns:1fr}
+  .portada::before{background:linear-gradient(180deg,rgba(25,26,28,.45),rgba(25,26,28,.93) 62%)}
+  .portada{min-height:88vh}
+  .tabla th,.tabla td{padding:11px 10px;font-size:.92rem}
+  .flota{display:block;position:fixed;right:14px;bottom:14px;z-index:30;box-shadow:0 4px 16px rgba(0,0,0,.3);padding:11px 20px}
+  footer{padding-bottom:90px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#inicio"><img src="img/logo-trazza-claro.png" alt="Trazza Design" width="148" height="55"></a>
+    <nav aria-label="Secciones">
+      <a href="#servicios">Servicios</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#precio">Precio</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <button class="btn" data-wa>Escribir por WhatsApp</button>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="portada">
+  <div class="wrap">
+    <p class="ceja" style="color:#7FD0E0">Para talleres de carpintería, cocinas y mobiliario</p>
+    <h1>El departamento de diseño que su taller necesita para vender y producir con precisión</h1>
+    <p class="sub">Usted fabrica y monta. Nosotros medimos, distribuimos el espacio, le mostramos el proyecto en 3D y le entregamos los planos para producir.</p>
+    <div class="acciones">
+      <button class="btn" data-wa>Cotizar mi primer proyecto</button>
+      <a class="btn linea" href="#proyectos">Ver proyectos</a>
+    </div>
+    <p class="sello">Diseñadores industriales que conocen el diseño, la fabricación y el montaje.</p>
+  </div>
+</section>
+
+<section class="hueso">
+  <div class="wrap">
+    <h2>¿Le pasa esto en el taller?</h2>
+    <div class="rejilla r2">
+      <p class="dolor">El cliente quiere ver su espacio en 3D antes de decidir, y usted no tiene cómo mostrárselo.</p>
+      <p class="dolor">Pierde ventas frente a quien sí ofrece diseño.</p>
+      <p class="dolor">Las cotizaciones se enfrían mientras saca tiempo para dibujar.</p>
+      <p class="dolor">En el corte o en el montaje aparecen errores que nadie vio en el papel.</p>
+      <p class="dolor" style="grid-column:1/-1">La imagen que hizo con IA se ve bonita, pero el mueble no cabe.</p>
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="intro">
+      <p class="ceja">Qué recibe</p>
+      <h2>Todo para vender el proyecto y fabricarlo</h2>
+    </div>
+    <div class="rejilla r3">
+      <article class="tarjeta">
+        <button class="vista contener negro" data-ver="img/telescop-distribucion.jpg" data-pie="Distribución espacial, vista superior"><img src="img/telescop-distribucion.jpg" alt="Vista superior de la distribución de un apartamento" loading="lazy"></button>
+        <div><p class="paso">1. Distribución</p><h3>Saber qué cabe y dónde</h3><p>Ubicamos cada mueble sobre las medidas reales y revisamos cómo se circula.</p></div>
+      </article>
+      <article class="tarjeta">
+        <button class="vista" data-ver="img/telescop-closet-auxiliar.jpg" data-pie="Render del closet de la habitación auxiliar"><img src="img/telescop-closet-auxiliar.jpg" alt="Render de un closet en madera clara con listones" loading="lazy"></button>
+        <div><p class="paso">2. Render</p><h3>Que su cliente lo vea y apruebe</h3><p>Imágenes fotorrealistas con materiales, colores e iluminación.</p></div>
+      </article>
+      <article class="tarjeta">
+        <button class="vista contener" data-ver="img/plano-closet-auxiliar.png" data-pie="Plano del mismo closet, medidas en milímetros"><img src="img/plano-closet-auxiliar.png" alt="Plano acotado del closet con vistas y perspectiva" loading="lazy"></button>
+        <div><p class="paso">3. Plano</p><h3>Para producirlo en su taller</h3><p>Cotas, alzados, cortes y especificaciones para su equipo. <span class="pend">Confirmar: ¿incluye lista de corte y materiales?</span></p></div>
+      </article>
+    </div>
+    <div class="mas">
+      <button class="btn linea" data-ver="img/plano-closet-principal.png" data-pie="Plano de closet en L">Ver plano de closet en L</button>
+      <button class="btn linea" data-ver="img/plano-closet-pasillo.png" data-pie="Plano de closet de pasillo">Ver plano de closet de pasillo</button>
+    </div>
+  </div>
+</section>
+
+<section class="oscuro">
+  <div class="wrap dos">
+    <div>
+      <p class="ceja">Por qué Trazza</p>
+      <h2>Diseño con criterio de fabricación y montaje</h2>
+      <p>Nuestra experiencia va más allá de la imagen. Hemos desarrollado proyectos desde la construcción de obra civil hasta la entrega final, por lo que concebimos cada diseño pensando en su producción e instalación. Nos especializamos en el diseño y desarrollo de mobiliario en melamina.</p>
+    </div>
+    <img class="foto" src="img/equipo-miguel-freddy.jpg" alt="El equipo de Trazza en un espacio con listones de madera e iluminación cálida" loading="lazy">
+  </div>
+</section>
+
+<section class="noche">
+  <div class="wrap">
+    <div class="intro" style="max-width:780px">
+      <p class="ceja">"Yo ya uso inteligencia artificial"</p>
+      <h2>Una foto con IA muestra una idea. No garantiza que quepa.</h2>
+      <p>La inteligencia artificial genera imágenes atractivas a partir de una foto, pero no conoce las dimensiones reales ni relaciona el espacio como un conjunto. Por eso medimos en sitio y diseñamos con rigor, para que cada mueble encaje y se pueda fabricar.</p>
+    </div>
+    <table class="tabla">
+      <thead><tr><th scope="col">Solo una foto con IA</th><th scope="col">Un proyecto con Trazza</th></tr></thead>
+      <tbody>
+        <tr><td>Proporciones aproximadas o inventadas</td><td>Medidas tomadas en el sitio</td></tr>
+        <tr><td>Puede mostrar muebles que no caben</td><td>Distribuye lo que cabe y permite circular</td></tr>
+        <tr><td>Resuelve una vista</td><td>Resuelve el espacio completo</td></tr>
+        <tr><td>No dice cómo fabricarlo</td><td>Entrega planos de producción</td></tr>
+      </tbody>
+    </table>
+    <p class="remate">La IA es nuestro complemento. El diseño lo hacen diseñadores.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap dos">
+    <div>
+      <p class="ceja">Cada centímetro cuenta</p>
+      <h2>Una zona de lavandería que desaparece en el pasillo</h2>
+      <p>Cerrada, es un panel de listones integrado al diseño. Abierta, aloja lavadora, secadora y almacenamiento. Deslice para comparar.</p>
+    </div>
+    <div class="comparador" id="comp">
+      <img src="img/telescop-lavanderia-abierta.jpg" alt="Lavandería abierta, con lavadora y secadora apiladas" loading="lazy">
+      <img class="encima" src="img/telescop-lavanderia-cerrada.jpg" alt="Lavandería cerrada tras puertas de listones" loading="lazy">
+      <span class="barra"></span>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparar lavandería cerrada y abierta">
+    </div>
+  </div>
+</section>
+
+<section class="hueso">
+  <div class="wrap">
+    <p class="ceja">Cómo trabajamos</p>
+    <h2>De la idea de su cliente a su taller</h2>
+    <ol class="proceso">
+      <li><strong>Nos cuenta</strong>Fotos, referencias y lo que pide su cliente.</li>
+      <li><strong>Cotizamos</strong>Según metros cuadrados y complejidad.</li>
+      <li><strong>Medimos y diseñamos</strong>Visita coordinada con usted, distribución y 3D.</li>
+      <li><strong>Ajustamos</strong>Con sus comentarios. <span class="pend">Número de rondas por definir</span></li>
+      <li><strong>Entregamos</strong>Renders y planos. Usted fabrica y monta.</li>
+    </ol>
+    <div class="datos">
+      <div><h3>Tiempo de entrega</h3><p>Un proyecto de 50 m² toma hasta 10 días hábiles, contados desde que tenemos las medidas, las referencias y toda la información del cliente.</p></div>
+      <div><h3>Toma de medidas</h3><p>La hace Trazza en sitio. <span class="pend">Por definir: si la visita va incluida y en qué zonas</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="oscuro" style="background:var(--petroleo-osc)">
+  <div class="wrap dos">
+    <div>
+      <p class="ceja" style="color:#fff">Marca blanca</p>
+      <h2>Su cliente sigue siendo su cliente</h2>
+      <p>Somos su departamento de diseño, sin sumarlo a la nómina.</p>
+    </div>
+    <ul class="marcas">
+      <li>No hacemos contacto comercial con su cliente final.</li>
+      <li>Trabajamos detrás de su marca.</li>
+      <li>Si visitamos el sitio para medir, lo coordinamos con usted y vamos como su equipo de diseño.</li>
+      <li>Contrata por proyecto: sin nómina, prestaciones ni ARL a su cargo. <span class="pend">Confirmar con abogado</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <p class="ceja">Proyectos</p>
+    <h2>Diseños que hemos desarrollado</h2>
+    <div class="filtros" role="group" aria-label="Tipo de proyecto"></div>
+    <p class="texto-cat" aria-live="polite"></p>
+    <div class="galeria"></div>
+    <p class="nota">Las imágenes de proyectos son renders de diseño. <span class="pend">Faltan fotos de montajes terminados y permiso de ArtDent y Tecniseg por escrito</span></p>
+  </div>
+</section>
+
+<section id="precio" class="oscuro">
+  <div class="wrap precio">
+    <div>
+      <p class="ceja">Precio</p>
+      <p class="cifra"><small>Desde</small>$40.000 <span style="font-size:.4em">COP / m²</span></p>
+      <p style="margin:22px 0">Incluye distribución espacial, renders y planos de producción. El valor final depende de la complejidad del proyecto.</p>
+      <p>Proyecto mínimo: <span class="pend">por definir</span></p>
+    </div>
+    <div class="calc">
+      <label for="m2">¿Cuántos metros cuadrados tiene el proyecto?</label>
+      <input id="m2" type="number" min="1" max="5000" value="50" inputmode="numeric">
+      <p class="total" id="total" aria-live="polite"></p>
+      <p style="font-size:.88rem;margin-bottom:18px">Valor de referencia. La cotización se confirma al revisar el proyecto.</p>
+      <button class="btn" data-wa="calc">Cotizar mi proyecto</button>
+    </div>
+  </div>
+</section>
+
+<section class="hueso">
+  <div class="wrap dos">
+    <div>
+      <p class="ceja">Mobiliario premium</p>
+      <h2>¿Quiere una línea propia?</h2>
+      <p style="margin-bottom:24px">Desarrollamos mobiliario nuevo para talleres que quieren elevar su catálogo y dejar de competir solo por precio: muebles en madera y melamina, sofás, sillas y poltronas.</p>
+      <button class="btn" data-wa="linea">Hablemos de su línea</button>
+    </div>
+    <img class="foto" src="img/telescop-mueble-tocadiscos.jpg" alt="Mueble para tocadiscos y vinilos con luz inferior" loading="lazy">
+  </div>
+</section>
+
+<section id="preguntas">
+  <div class="wrap" style="max-width:820px">
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Ustedes fabrican?</summary><p>En este servicio no. Diseñamos y usted fabrica y monta.</p></details>
+    <details><summary>¿Van a contactar a mi cliente?</summary><p>No le vendemos ni lo contactamos por nuestra cuenta.</p></details>
+    <details><summary>¿Quién toma las medidas?</summary><p>Nosotros, en una visita coordinada con usted.</p></details>
+    <details><summary>¿Cuántos cambios puedo pedir?</summary><p><span class="pend">Por definir</span></p></details>
+    <details><summary>¿Cómo se paga?</summary><p><span class="pend">Por definir: anticipo y saldo</span></p></details>
+    <details><summary>¿De quién son los diseños?</summary><p><span class="pend">Por definir en el contrato</span></p></details>
+    <details><summary>¿Trabajan fuera de Bogotá?</summary><p><span class="pend">Por definir</span></p></details>
+  </div>
+</section>
+
+<section class="noche" id="contacto">
+  <div class="wrap dos" style="align-items:start">
+    <div>
+      <h2>Envíenos su próximo proyecto</h2>
+      <p style="margin-bottom:24px">Cuéntenos qué espacio es y cuántos metros tiene.</p>
+      <button class="btn" data-wa>Escribir por WhatsApp</button>
+      <p style="margin-top:12px"><span class="pend">Falta el número de WhatsApp</span></p>
+    </div>
+    <form id="formulario">
+      <div><label for="f-nombre">Nombre</label><input id="f-nombre" type="text" required autocomplete="name"></div>
+      <div><label for="f-taller">Taller</label><input id="f-taller" type="text" required autocomplete="organization"></div>
+      <div><label for="f-ciudad">Ciudad</label><input id="f-ciudad" type="text" required></div>
+      <div><label for="f-tel">WhatsApp</label><input id="f-tel" type="tel" required autocomplete="tel"></div>
+      <div><label for="f-tipo">Tipo de proyecto</label><select id="f-tipo"><option>Cocina</option><option>Closets o habitación</option><option>Sala o centro de TV</option><option>Oficina o local</option><option>Vivienda completa</option><option>Línea de mobiliario</option></select></div>
+      <div><label for="f-m2">m² aproximados</label><input id="f-m2" type="number" min="1" inputmode="numeric"></div>
+      <div class="ancho"><button class="btn" type="submit">Enviar por WhatsApp</button></div>
+      <p class="ancho" id="salida" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">Trazza Design · Diseño para talleres · Bogotá, Colombia</div></footer>
+
+<button class="btn flota" data-wa>WhatsApp</button>
+<button class="control" id="ver-pend" aria-pressed="true">Ocultar pendientes</button>
+<div class="aviso-flot" id="aviso" role="status"></div>
+<dialog id="visor">
+  <img alt="">
+  <p></p>
+  <form method="dialog"><button class="btn">Cerrar</button></form>
+</dialog>
+
+<script>
+// Número en formato internacional, solo dígitos (57 + celular). Vacío hasta que se confirme.
+const WHATSAPP = "";
+const TARIFA = 40000;
+const $ = s => document.querySelector(s);
+const pesos = n => "$" + n.toLocaleString("es-CO");
+
+function avisar(texto){
+  const a = $("#aviso"); a.textContent = texto; a.style.display = "block";
+  clearTimeout(avisar.t); avisar.t = setTimeout(() => a.style.display = "none", 4200);
+}
+function abrirWhatsApp(mensaje){
+  if(!WHATSAPP){ avisar("Prototipo: falta configurar el número de WhatsApp."); return false; }
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensaje), "_blank", "noopener");
+  return true;
+}
+const BASE = "Hola Trazza, tengo un taller y quiero cotizar el diseño de un proyecto.";
+document.querySelectorAll("[data-wa]").forEach(b => b.addEventListener("click", () => {
+  let m = BASE;
+  if(b.dataset.wa === "calc" && +$("#m2").value > 0) m += " Tiene aproximadamente " + $("#m2").value + " m².";
+  if(b.dataset.wa === "linea") m = "Hola Trazza, tengo un taller y quiero hablar sobre una línea de mobiliario propia.";
+  abrirWhatsApp(m);
+}));
+
+function calcular(){
+  const m = +$("#m2").value;
+  $("#total").textContent = m > 0 ? "Desde " + pesos(Math.round(m * TARIFA)) : "Escriba los m²";
+}
+$("#m2").addEventListener("input", calcular); calcular();
+
+$("#formulario").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = id => $("#" + id).value.trim();
+  const m = BASE + "\nNombre: " + v("f-nombre") + "\nTaller: " + v("f-taller") + "\nCiudad: " + v("f-ciudad") +
+    "\nWhatsApp: " + v("f-tel") + "\nProyecto: " + v("f-tipo") + (v("f-m2") ? "\nm² aproximados: " + v("f-m2") : "");
+  if(!abrirWhatsApp(m)){ const s = $("#salida"); s.textContent = "Así llegaría el mensaje:\n\n" + m; s.style.display = "block"; }
+});
+
+const CATEGORIAS = [
+  ["Habitaciones y closets", "Aprovechamiento del espacio y detalle en melamina.", [
+    ["telescop-habitacion-principal","Habitación principal"],["telescop-closet-principal","Closet en L"],["picadilly-habitacion-principal","Habitación principal"],
+    ["picadilly-habitacion-juvenil","Habitación juvenil"],["tulcan-habitacion","Habitación con cabecero integrado"]]],
+  ["Cocinas y salas", "Muebles integrados con iluminación y materiales definidos.", [
+    ["telescop-cocina","Cocina"],["telescop-sala-mural","Sala y barra"],["telescop-cava","Cava y repisas"],
+    ["telescop-estanteria-pasillo","Estantería de pasillo"],["tulcan-comedor-cocina","Comedor y cocina"],["telescop-mueble-tocadiscos","Mueble para tocadiscos"]]],
+  ["Oficinas y consultorios", "Puestos de trabajo, recepciones e identidad de marca.", [
+    ["quena-oficina","Oficina, Concejo de Bogotá"],["quena-despacho","Despacho, Concejo de Bogotá"],["artdent-recepcion","Recepción de consultorio"],
+    ["tecniseg-recepcion","Recepción empresarial"],["tecniseg-puestos-trabajo","Puestos de trabajo"],["tecniseg-sala-juntas","Sala de juntas"],
+    ["tecniseg-zona-espera","Zona de espera"],["picadilly-estudio","Estudio en casa"]]],
+  ["Comercial", "Concepto completo para restaurante y bar.", [
+    ["gastrobar-general","Gastrobar, vista general"],["gastrobar-cabinas","Cabinas"],["gastrobar-barra","Barra"]]]
+];
+function mostrar(i){
+  const [, texto, fotos] = CATEGORIAS[i];
+  $(".texto-cat").textContent = texto;
+  $(".galeria").innerHTML = fotos.map(([f,t]) =>
+    `<button data-ver="img/${f}.jpg" data-pie="${t}"><img src="img/${f}.jpg" alt="Render: ${t}" loading="lazy"><span>${t}</span></button>`).join("");
+  document.querySelectorAll(".filtros button").forEach((b,k) => b.setAttribute("aria-pressed", k === i));
+}
+CATEGORIAS.forEach(([nombre], i) => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = nombre;
+  b.onclick = () => mostrar(i); $(".filtros").append(b);
+});
+mostrar(0);
+
+const visor = $("#visor");
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ver]");
+  if(b){ const img = visor.querySelector("img"); img.src = b.dataset.ver; img.alt = b.dataset.pie; visor.querySelector("p").textContent = b.dataset.pie; visor.showModal(); }
+  else if(e.target === visor) visor.close();
+});
+
+$("#comp input").addEventListener("input", e => $("#comp").style.setProperty("--p", e.target.value + "%"));
+
+$("#ver-pend").addEventListener("click", e => {
+  const oculto = document.body.classList.toggle("sin-pend");
+  e.currentTarget.textContent = oculto ? "Mostrar pendientes" : "Ocultar pendientes";
+  e.currentTarget.setAttribute("aria-pressed", !oculto);
+});
+</script>
+</body>
+</html>
